@@ -95,9 +95,12 @@ while (i < n) {
       break;
     }
     // Rearranged number starts with position 4 onward; a letter counts
-    // as two digits. Reduce mod 97 only once the value grows large.
+    // as two digits. Reduce mod 97 only once the value grows large:
+    // with rem <= 1e12 before a step, rem * 100 + 35 stays far below
+    // 2^53, so every intermediate integer is still exact in a double
+    // and the wider threshold just means fewer modulo operations.
     rem = v < 10 ? rem * 10 + v : rem * 100 + v;
-    if (rem > 10000000) rem %= 97;
+    if (rem > 1000000000000) rem %= 97;
   }
 
   if (pos < 2) {
